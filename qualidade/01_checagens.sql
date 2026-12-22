@@ -37,7 +37,7 @@ where not exists (select 1 from credito c where c.produto = p.produto and c.mes 
 create or replace view q07_linha_nao_fecha as
 select * from pouso where abs(a_vencer + vencido_15_a_90 + vencido_90 - carteira) > 0.05;
 
-create or replace view q08_operacoes_ocultas as
+create or replace view q08_operacoes_menos_um as
 select * from pouso where operacoes = -1;
 
 create or replace view q09_problematico_menor as
