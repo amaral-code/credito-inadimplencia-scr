@@ -9,4 +9,4 @@ select
     round(permanencia / 1e9, 1)                                                           as permanencia,
     round(sem_separacao / 1e9, 1)                                                         as sem_separacao
 from efeitos('2024-10-31'::date, '2026-10-31'::date)
-order by variacao desc;
+order by variacao desc, produto;

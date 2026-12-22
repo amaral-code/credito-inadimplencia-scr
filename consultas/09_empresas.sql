@@ -20,4 +20,4 @@ select
     round(100 * (t26 - t24), 1)                                                           as alta_pp
 from corte
 where carteira >= 0.01 * (select sum(carteira) from credito where cliente = 'PJ' and mes = '2026-10-31')
-order by abertura, carteira desc;
+order by abertura, carteira desc, grupo;
