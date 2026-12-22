@@ -84,6 +84,9 @@ Revisando 10% da carteira em dia, a lista pela inadimplência achava 23,4% da al
 seguinte quando montada em 2024 e 17,8% em 2025. A lista pelo atraso curto ficou
 estável: 23,6% e 22,8%.
 
+Sorteando estados inteiros mil vezes, a vantagem do atraso curto em 2025, de 5,0 pontos, fica entre 2,8 e 7,9. A
+da piora em 12 meses, de 2,9 pontos, vai de −1,8 a 7,7 e pode ser acaso.
+
 **Recomendação:** ordenar a revisão pelo atraso de 15 a 90 dias e usar a inadimplência só
 para medir o estoque. Pela lista de outubro de 2026, a revisão começa por cartão,
 crédito pessoal e outros créditos da pessoa física, e por 10% da carteira rural.
@@ -119,6 +122,6 @@ inadimplência. A diferença existe, mas é pequena perto de uma carteira de R$ 
   com a própria carteira.
 - **São 22 medições que se sobrepõem.** Listas de meses vizinhos avaliam quase os mesmos
   doze meses. A diferença entre os sinais é consistente, mas não são 22 provas
-  independentes.
+  independentes. O intervalo de 95% sorteia estados e mantém os meses, então não cobre outro ano.
 - **Agregado não mostra pessoas.** O SCR.data não acompanha contratos, então não dá para
   dizer que um cliente saiu do atraso e outro entrou.

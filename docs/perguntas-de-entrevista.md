@@ -79,8 +79,9 @@ ganhar. O teto de 50% diz o espaço que sobra. Com dados por contrato, um modelo
 seria o próximo passo.
 
 **A diferença entre os sinais é significativa?**
-As 22 medições se sobrepõem, então um teste estatístico comum exageraria a certeza. O que
-dá para dizer é que, nas dez listas montadas em 2025, o atraso curto ganhou da inadimplência em todas.
+Entre estados, sim. As 22 medições se sobrepõem, então um teste comum exageraria a certeza. Por isso
+sorteio estados inteiros: a vantagem de 5,0 pontos em 2025 fica entre 2,8 e 7,9. O que o intervalo não cobre é
+outro ano ser diferente, e em 2024 os dois sinais empataram.
 
 ## Engenharia
 

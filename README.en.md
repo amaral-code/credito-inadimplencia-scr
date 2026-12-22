@@ -26,6 +26,7 @@ watch**.
 - **The usual signal weakened.** Reviewing 10% of the performing portfolio, a list
   ranked by delinquency found 23.4% of the next 12 months' increase in 2024 and
   17.8% in 2025. A list ranked by 15 to 90 day arrears found 23.6% and 22.8%.
+  Resampling states, its 2025 lead is 5.0 points (95% interval: 2.8 to 7.9).
   Picking at random would find about 10%.
 - **What it is worth.** Per R$ 100 billion of performing loans, the arrears list holds
   R$ 144 million of expected loss, assuming 40% is never recovered. That is 1.4% of the
@@ -35,7 +36,7 @@ watch**.
 
 DuckDB reads 46 monthly files. Six checks stop the load if the data is wrong. Eleven
 SQL queries, an LMDI decomposition with no residual and an alert rule tested only
-on past data write [RESPOSTAS.md](RESPOSTAS.md). There are 52 tests, including
+on past data write [RESPOSTAS.md](RESPOSTAS.md). There are 57 tests, including
 hand-written files, planted errors and queries recomputed in pandas. The October
 2026 rate, 5.10%, equals the official series (SGS 21082), which comes from a
 separate data collection.

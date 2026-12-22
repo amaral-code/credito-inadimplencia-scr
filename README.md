@@ -4,6 +4,10 @@
 
 # Calote novo ou calote velho? A alta da inadimplência no Brasil
 
+> **Resposta curta:** em 2026, a alta virou calote novo: R$ 47 bilhões, contra R$ 24 bilhões de dívida antiga.
+> Para escolher que crédito rever, o atraso de 15 a 90 dias acha 5 pontos a mais da alta seguinte que a
+> inadimplência (intervalo de 95%: 2,8 a 7,9).
+
 A inadimplência do crédito foi de 3,1% para 5,1% em dois anos. Parte disso é
 gente e empresa que parou de pagar. Outra parte é dívida antiga que passou a
 ficar mais tempo na carteira, depois que a regra contábil mudou em janeiro de
@@ -23,7 +27,7 @@ banco deve apertar o crédito e que sinal deve olhar**.
 3. **Engenharia:** download por ETag, 46 meses em parquet e DuckDB. São seis
    checagens que param a carga, onze consultas em SQL, uma decomposição que soma
    sem resíduo e uma regra de alerta testada só com o passado.
-4. **Prova:** 52 testes, com arquivos escritos à mão, erros plantados e contas
+4. **Prova:** 57 testes, com arquivos escritos à mão, erros plantados e contas
    refeitas em pandas. O resultado de outubro de 2026, 5,10%, é o mesmo da
    [série oficial 21082](https://api.bcb.gov.br/dados/serie/bcdata.sgs.21082/dados?formato=json&dataInicial=01/01/2023),
    que vem de outra coleta.
@@ -77,6 +81,9 @@ meses seguintes cada sinal teria encontrado:
 - **O histórico teria enganado.** Em outubro de 2025, a inadimplência tinha o melhor
   passado, por 0,3 ponto. Um ano depois ela encontrou 14,4% da alta, e o atraso
   curto, 22,7%.
+- **A vantagem do atraso curto passa do acaso; a da piora, não.** Sorteando estados, o atraso curto acha de 2,8
+  a 7,9 pontos a mais que a inadimplência nas listas de 2025. Para a piora em 12 meses, o intervalo
+  vai de −1,8 a 7,7. Ele não cobre a mudança de um ano para o outro.
 - **Quanto vale.** Para cada R$ 100 bilhões em dia, a lista pelo atraso curto contém
   R$ 360 milhões de alta, contra R$ 284 milhões na da inadimplência. Se 40% desse
   saldo não volta, a perda esperada na lista é de R$ 144 milhões.
@@ -144,7 +151,7 @@ python -m venv .venv
 python extrair/scr.py                       # baixa 680 MB do Banco Central
 python extrair/oficial.py                   # série oficial, para conferir
 python banco.py                             # monta e confere (~30 s)
-pytest -q                                   # 52 testes
+pytest -q                                   # 57 testes
 python responder.py                         # regera RESPOSTAS.md (~40 s)
 python figuras.py                           # regera os gráficos
 ```
@@ -154,6 +161,9 @@ Amapá inteiro, em todos os meses). É o que o CI faz.
 
 O Banco Central regrava até meses antigos, então os números podem mudar. A
 versão usada aqui está em [dados/versoes.csv](dados/versoes.csv).
+
+Uma vez por mês, o [GitHub Actions](.github/workflows/fonte.yml) baixa a série completa e roda
+as checagens, para avisar se a fonte mudar de formato.
 
 ## Estrutura
 
