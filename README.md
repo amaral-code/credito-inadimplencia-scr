@@ -21,9 +21,9 @@ banco deve apertar o crédito e que sinal deve olhar**.
 2. **Decisão:** separar calote novo de calote antigo, achar os produtos em que
    cada um domina e testar que sinal avisa onde a inadimplência vai subir.
 3. **Engenharia:** download por ETag, 46 meses em parquet e DuckDB. São seis
-   checagens que param a carga, dez consultas em SQL, uma decomposição que soma
+   checagens que param a carga, onze consultas em SQL, uma decomposição que soma
    sem resíduo e uma regra de alerta testada só com o passado.
-4. **Prova:** 47 testes, com arquivos escritos à mão, erros plantados e contas
+4. **Prova:** 52 testes, com arquivos escritos à mão, erros plantados e contas
    refeitas em pandas. O resultado de outubro de 2026, 5,10%, é o mesmo da
    [série oficial 21082](https://api.bcb.gov.br/dados/serie/bcdata.sgs.21082/dados?formato=json&dataInicial=01/01/2023),
    que vem de outra coleta.
@@ -37,6 +37,10 @@ banco deve apertar o crédito e que sinal deve olhar**.
 - **A causa da alta trocou.** De outubro de 2024 a outubro de 2025, o calote
   antigo que ficou na carteira somou R$ 44 bilhões, e o novo, R$ 26 bilhões. No
   ano seguinte foi o contrário: R$ 24 bilhões e R$ 47 bilhões.
+- **O segundo ano é mais firme que o primeiro.** A conta depende de quantos meses de
+  atraso eu olho para trás. Em quatro janelas testadas, o calote novo de 2026 fica
+  entre R$ 47 e R$ 59 bilhões, sempre maior que o antigo. O de 2025 vai de zero a
+  R$ 34 bilhões, e na janela mais curta quase empata com o antigo.
 - **O campo foi o que mais piorou.** O crédito rural da pessoa física foi de 2,0%
   para 8,7%. Ele é 9% da carteira e 24% da alta.
 - **A renda alta também piorou, e é onde está o dinheiro.** Acima de 20 salários
@@ -45,8 +49,8 @@ banco deve apertar o crédito e que sinal deve olhar**.
   R$ 13 bilhões.
 - **No cartão, o problema é estoque.** Dos R$ 40 bilhões de alta, R$ 24 bilhões
   são calote que demora mais a sair da carteira. O calote novo não cresceu.
-- **Tocantins e Maranhão lideram a alta.** Sem o crédito
-  rural, a do Tocantins cai de 6,0 para 2,9 pontos.
+- **Tocantins e Maranhão lideram a alta.** Sem o crédito rural, a do Tocantins cai de
+  6,0 para 2,9 pontos.
 
 ![Inadimplência por produto](figuras/2-produtos.png)
 
@@ -73,6 +77,14 @@ meses seguintes cada sinal teria encontrado:
 - **O histórico teria enganado.** Em outubro de 2025, a inadimplência tinha o melhor
   passado, por 0,3 ponto. Um ano depois ela encontrou 14,4% da alta, e o atraso
   curto, 22,7%.
+- **Quanto vale.** Para cada R$ 100 bilhões em dia, a lista pelo atraso curto contém
+  R$ 360 milhões de alta, contra R$ 284 milhões na da inadimplência. Se 40% desse
+  saldo não volta, a perda esperada na lista é de R$ 144 milhões.
+- **É lista para revisar, não para cortar.** Essa perda equivale a 1,4% do que foi
+  revisado. Cortar tudo só compensaria em crédito com margem menor do que isso.
+- **Vale para outros tamanhos de equipe.** Revisando de 5% a 20% da carteira, o atraso
+  curto ganha da inadimplência. Com 5%, porém, a piora em 12 meses passa um pouco à
+  frente dele.
 - **A regra ajuda, mas não resolve.** O atraso curto acha pouco mais que o dobro do
   acaso (10%) e menos da metade do teto.
 
@@ -88,7 +100,7 @@ flowchart LR
     C --> F{6 checagens<br/>que param a carga}
     D --> F
     F --> E[efeitos<br/>volume, mistura,<br/>novo, permanência]
-    F --> G[10 consultas]
+    F --> G[11 consultas]
     F --> H[regra de alerta]
     S[SGS<br/>série oficial] --> G
     E --> G
@@ -101,7 +113,7 @@ flowchart LR
 | Técnica | Onde |
 | --- | --- |
 | Decomposição LMDI, que soma a variação sem resíduo | [camadas/30_efeitos.sql](camadas/30_efeitos.sql) |
-| Macro de tabela e janela por intervalo de datas | [camadas/30_efeitos.sql](camadas/30_efeitos.sql) |
+| Macro de tabela com janela de datas por parâmetro | [camadas/30_efeitos.sql](camadas/30_efeitos.sql), usada em [consultas/11](consultas/11_janela_da_entrada.sql) |
 | Teste no passado sem enxergar o futuro | [alerta.py](alerta.py) |
 | Comparação com o mesmo produto, porte e estado (janela) | [consultas/08](consultas/08_tipo_de_instituicao.sql) |
 | Duas aberturas numa passada só com `GROUPING SETS` | [consultas/09](consultas/09_empresas.sql) |
@@ -132,7 +144,7 @@ python -m venv .venv
 python extrair/scr.py                       # baixa 680 MB do Banco Central
 python extrair/oficial.py                   # série oficial, para conferir
 python banco.py                             # monta e confere (~30 s)
-pytest -q                                   # 47 testes
+pytest -q                                   # 52 testes
 python responder.py                         # regera RESPOSTAS.md (~40 s)
 python figuras.py                           # regera os gráficos
 ```
@@ -149,7 +161,7 @@ versão usada aqui está em [dados/versoes.csv](dados/versoes.csv).
 extrair/     download do SCR.data, série oficial e amostra
 camadas/     leitura, crédito por produto e decomposição
 qualidade/   9 checagens, 6 delas param a carga
-consultas/   10 perguntas, uma por arquivo
+consultas/   11 perguntas, uma por arquivo
 alerta.py    regra de alerta e teste no passado
 tests/       arquivos à mão, erros plantados e conferência em pandas
 docs/        decisões, conclusões e perguntas de entrevista

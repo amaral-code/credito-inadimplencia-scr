@@ -13,7 +13,9 @@ watch**.
 
 - **The cause switched.** From October 2024 to October 2025, old defaults that
   stayed on the books added R$ 44 billion, and new ones R$ 26 billion. The year
-  after it was the other way round: R$ 24 billion and R$ 47 billion.
+  after it was the other way round: R$ 24 billion and R$ 47 billion. The second year
+  holds under four different look-back windows (new defaults of R$ 47 to 59 billion).
+  The first is less certain: new defaults range from zero to R$ 34 billion.
 - **Farm loans to individuals got worse the most**, from 2.0% to 8.7%. They are 9% of the
   portfolio and 24% of the increase.
 - **High income got worse too, and that is where the money is.** Above 20 minimum
@@ -25,12 +27,15 @@ watch**.
   ranked by delinquency found 23.4% of the next 12 months' increase in 2024 and
   17.8% in 2025. A list ranked by 15 to 90 day arrears found 23.6% and 22.8%.
   Picking at random would find about 10%.
+- **What it is worth.** Per R$ 100 billion of performing loans, the arrears list holds
+  R$ 144 million of expected loss, assuming 40% is never recovered. That is 1.4% of the
+  amount reviewed, so it is a list to review, not to cut across the board.
 
 ## How it works
 
-DuckDB reads 46 monthly files. Six checks stop the load if the data is wrong. Ten
+DuckDB reads 46 monthly files. Six checks stop the load if the data is wrong. Eleven
 SQL queries, an LMDI decomposition with no residual and an alert rule tested only
-on past data write [RESPOSTAS.md](RESPOSTAS.md). There are 47 tests, including
+on past data write [RESPOSTAS.md](RESPOSTAS.md). There are 52 tests, including
 hand-written files, planted errors and queries recomputed in pandas. The October
 2026 rate, 5.10%, equals the official series (SGS 21082), which comes from a
 separate data collection.
