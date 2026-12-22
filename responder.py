@@ -67,15 +67,23 @@ def gerar(amostra: bool) -> str:
     grupos = alerta.grupos(con)
     avaliacao = alerta.avaliar(grupos)
     partes.append(
-        "## 11 regra de alerta\n\nPergunta: revisando 10% da carteira em dia, que sinal acha a maior parte da alta "
+        "## 12 regra de alerta\n\nPergunta: revisando 10% da carteira em dia, que sinal acha a maior parte da alta "
         "dos doze meses seguintes? Valores em % da alta capturada, média dos meses de início em cada ano. Escolher "
         "ao acaso acharia cerca de 10%. O teto conhece o futuro.\n\n[Código](alerta.py)\n\n"
         + de_pandas(alerta.resumo(avaliacao))
         + "\n\nProva final: o sinal é escolhido com o que já se sabia em outubro de 2025 e conferido em outubro de 2026.\n\n"
         + de_pandas(alerta.prova_final(avaliacao))
+        + "\n\nE se a equipe der conta de mais ou de menos carteira? Listas montadas em 2025.\n\n"
+        + de_pandas(alerta.por_fatia(grupos))
     )
     partes.append(
-        "## 12 onde olhar agora\n\nPergunta: pelo atraso curto de outubro de 2026, que 10% da carteira em dia revisar "
+        "## 13 valor da decisão\n\nPergunta: quanto vale escolher o sinal certo? Para cada R$ 100 bilhões em dia, com a "
+        "mistura do país, revisando 10%, na média das listas de 2025. Premissas: 40% do saldo inadimplente não volta e a "
+        "revisão evita 20% da alta que encontra. A margem de equilíbrio é a perda por real revisado: só compensa cortar "
+        "crédito que rende menos do que ela.\n\n[Código](alerta.py)\n\n" + de_pandas(alerta.valor(avaliacao))
+    )
+    partes.append(
+        "## 14 onde olhar agora\n\nPergunta: pelo atraso curto de outubro de 2026, que 10% da carteira em dia revisar "
         "primeiro? Grupo é produto, porte e estado.\n\n[Código](alerta.py)\n\n" + de_pandas(alerta.onde_olhar(grupos))
     )
     return "\n\n".join(partes) + "\n"

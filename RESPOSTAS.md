@@ -259,7 +259,20 @@ Pergunta: que erros esta base convida a cometer, e de que tamanho eles são? Por
 | 2025-10 | 4,17 | 2,23 | 7,59 | 26,0 | 7,0 |
 | 2026-10 | 5,1 | 2,7 | 8,61 | 26,3 | 6,5 |
 
-## 11 regra de alerta
+## 11 janela da entrada
+
+Pergunta: a divisão entre calote novo e antigo depende da janela que eu escolhi? Por que importa: a entrada é medida nos três meses anteriores, e essa janela é escolha minha. Se outra escolha invertesse o resultado, a conclusão não valeria. Técnica: a mesma decomposição com quatro janelas, pelos parâmetros da macro.
+
+[SQL](consultas/11_janela_da_entrada.sql)
+
+| janela | novo_ate_out_2025 | permanencia_ate_out_2025 | novo_ate_out_2026 | permanencia_ate_out_2026 |
+|---|---|---|---|---|
+| só o mês anterior | 34,2 | 35,1 | 59,1 | 12,1 |
+| três meses anteriores (a usada) | 25,7 | 43,6 | 47,4 | 23,8 |
+| seis meses anteriores | 10,8 | 58,5 | 50,7 | 20,5 |
+| de três a seis meses antes | 0,3 | 68,9 | 53,3 | 17,9 |
+
+## 12 regra de alerta
 
 Pergunta: revisando 10% da carteira em dia, que sinal acha a maior parte da alta dos doze meses seguintes? Valores em % da alta capturada, média dos meses de início em cada ano. Escolher ao acaso acharia cerca de 10%. O teto conhece o futuro.
 
@@ -278,7 +291,29 @@ Prova final: o sinal é escolhido com o que já se sabia em outubro de 2025 e co
 | atraso curto | 23,1 |  | 22,7 |
 | piora em 12 meses | 16,1 |  | 20,4 |
 
-## 12 onde olhar agora
+E se a equipe der conta de mais ou de menos carteira? Listas montadas em 2025.
+
+| carteira_revisada_pct | inadimplencia | atraso_curto | piora | atraso_curto_ganha_da_inadimplencia |
+|---|---|---|---|---|
+| 5 | 6,5 | 10,9 | 11,4 | 8 de 10 |
+| 10 | 17,8 | 22,8 | 20,7 | 10 de 10 |
+| 15 | 27,8 | 33,7 | 29,7 | 10 de 10 |
+| 20 | 36,0 | 42,6 | 37,5 | 10 de 10 |
+
+## 13 valor da decisão
+
+Pergunta: quanto vale escolher o sinal certo? Para cada R$ 100 bilhões em dia, com a mistura do país, revisando 10%, na média das listas de 2025. Premissas: 40% do saldo inadimplente não volta e a revisão evita 20% da alta que encontra. A margem de equilíbrio é a perda por real revisado: só compensa cortar crédito que rende menos do que ela.
+
+[Código](alerta.py)
+
+| lista | alta_na_lista_rs_mi | perda_rs_mi | perda_evitada_rs_mi | margem_de_equilibrio_pct |
+|---|---|---|---|---|
+| ao acaso | 157 | 63 | 13 | 0,6 |
+| inadimplência | 284 | 114 | 23 | 1,1 |
+| atraso curto | 360 | 144 | 29 | 1,4 |
+| piora em 12 meses | 326 | 130 | 26 | 1,3 |
+
+## 14 onde olhar agora
 
 Pergunta: pelo atraso curto de outubro de 2026, que 10% da carteira em dia revisar primeiro? Grupo é produto, porte e estado.
 
