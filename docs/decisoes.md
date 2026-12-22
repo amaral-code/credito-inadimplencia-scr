@@ -43,7 +43,7 @@ estudo do Banco Central.
 ## 4. O habitacional fica fora da separação
 
 O atraso curto do crédito habitacional foi de 0,14% para 0,35% da carteira, em degraus
-(janeiro, junho e agosto de 2025). A inadimplência ficou entre 1,2% e 1,5%. Se fosse
+(janeiro, junho e agosto de 2025). A inadimplência ficou entre 1,1% e 1,5%. Se fosse
 calote novo, teria chegado a ela meses depois.
 
 Pode ser mudança na forma de informar ou de cobrar: os dados não dizem qual. Dizem que,
