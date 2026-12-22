@@ -24,7 +24,7 @@ Pergunta: a inadimplência subiu mesmo, e o número daqui bate com o oficial? Po
 
 [SQL](consultas/01_inadimplencia_mensal.sql)
 
-| mes | carteira_rs_tri | inadimplencia_pct | oficial_pct | pf_pct | pj_pct | atraso_curto_pct |
+| mês | carteira (R$ tri) | inadimplência (%) | oficial (%) | PF (%) | PJ (%) | atraso curto (%) |
 |---|---|---|---|---|---|---|
 | 2023-01 | 0,01 | 4,04 | 3,24 | 4,42 | 3,28 | 1,13 |
 | 2023-02 | 0,01 | 4,3 | 3,36 | 4,42 | 4,05 | 1,14 |
@@ -79,7 +79,7 @@ Pergunta: em que produtos a inadimplência subiu, e quanto cada um pesa na alta?
 
 [SQL](consultas/02_por_produto.sql)
 
-| produto | carteira_rs_bi | out_2024_pct | out_2025_pct | out_2026_pct | alta_rs_bi | participacao_na_alta_pct |
+| produto | carteira (R$ bi) | out 2024 (%) | out 2025 (%) | out 2026 (%) | alta (R$ bi) | participação na alta (%) |
 |---|---|---|---|---|---|---|
 | PF cartão | 2 | 8,3 | 10,7 | 16,2 | 0,2 | 28,4 |
 | PF consignado | 7 | 2,6 | 3,8 | 3,9 | 0,1 | 18,2 |
@@ -101,7 +101,7 @@ Pergunta: a alta é calote novo ou calote velho que ficou na carteira? Por que i
 
 [SQL](consultas/03_calote_novo_ou_velho.sql)
 
-| periodo | variacao_rs_bi | mais_carteira | troca_de_produtos | calote_novo | permanencia | sem_separacao | permanencia_pp |
+| período | variação (R$ bi) | mais carteira | troca de produtos | calote novo | permanência | sem separação | permanência (p.p.) |
 |---|---|---|---|---|---|---|---|
 | 10/2023 a 10/2024 | 0,0 | 0,1 | 0,0 | 0,0 | 0,0 | -0,1 | -0,1 |
 | 06/2024 a 06/2025 | 0,3 | 0,1 | 0,0 | 0,0 | 0,2 | 0,0 | 1,13 |
@@ -114,7 +114,7 @@ Pergunta: em que produtos o calote é novo, e em quais é estoque antigo? Por qu
 
 [SQL](consultas/04_efeitos_por_produto.sql)
 
-| produto | variacao_rs_bi | tamanho | calote_novo | permanencia | sem_separacao |
+| produto | variação (R$ bi) | tamanho | calote novo | permanência | sem separação |
 |---|---|---|---|---|---|
 | PF cartão | 0,2 | 0,1 | 0,0 | 0,1 | 0,0 |
 | PF consignado | 0,1 | 0,0 | 0,1 | 0,0 | 0,0 |
@@ -134,7 +134,7 @@ Pergunta: quanto da inadimplência é fatura de cartão vencida e parada? Por qu
 
 [SQL](consultas/05_fatura_parada.sql)
 
-| mes | fatura_parada_rs_bi | inadimplencia_dela_pct | parte_do_total_inadimplente_pct | taxa_do_pais_pct | taxa_sem_ela_pct |
+| mês | fatura parada (R$ bi) | inadimplência dela (%) | parte do total inadimplente (%) | taxa do país (%) | taxa sem ela (%) |
 |---|---|---|---|---|---|
 | 2023-10 | 0,1 | 72,9 | 16,0 | 4,24 | 3,6 |
 | 2024-10 | 0,1 | 71,6 | 14,3 | 3,84 | 3,32 |
@@ -147,7 +147,7 @@ Pergunta: quem mais piorou foi a renda baixa? Por que importa: cortar limite por
 
 [SQL](consultas/06_renda_e_rural.sql)
 
-| renda | carteira_rs_bi | rural_na_carteira_pct | out_2024_pct | out_2026_pct | sem_rural_2024_pct | sem_rural_2026_pct | alta_rs_bi | alta_so_rural_rs_bi |
+| renda | carteira (R$ bi) | rural na carteira (%) | out 2024 (%) | out 2026 (%) | sem rural 2024 (%) | sem rural 2026 (%) | alta (R$ bi) | alta só rural (R$ bi) |
 |---|---|---|---|---|---|---|---|---|
 | Até 1 salário mínimo | 1 | 0,2 | 6,2 | 12,5 | 6,2 | 12,5 | 0,1 | 0,0 |
 | Indisponível | 1 | 0,0 | 5,3 | 19,6 | 5,3 | 19,6 | 0,1 | 0,0 |
@@ -165,7 +165,7 @@ Pergunta: por que alguns estados pioraram muito mais do que outros? Por que impo
 
 [SQL](consultas/07_estados.sql)
 
-| uf | rural_na_carteira_pct | out_2024_pct | out_2026_pct | alta_pp | alta_sem_rural_pp |
+| UF | rural na carteira (%) | out 2024 (%) | out 2026 (%) | alta (p.p.) | alta sem rural (p.p.) |
 |---|---|---|---|---|---|
 | AP | 0,2 | 3,8 | 6,3 | 2,5 | 2,5 |
 
@@ -175,7 +175,7 @@ Pergunta: financeira e cooperativa emprestam pior, ou só emprestam para outro p
 
 [SQL](consultas/08_tipo_de_instituicao.sql)
 
-| segmento | carteira_rs_bi | inadimplencia_pct | esperada_pct | excesso_pp |
+| segmento | carteira (R$ bi) | inadimplência (%) | esperada (%) | excesso (p.p.) |
 |---|---|---|---|---|
 | Fintech | 0,0 | 26,0 | 16,5 | 9,4 |
 | Financeira | 1,3 | 13,5 | 11,6 | 1,9 |
@@ -192,7 +192,7 @@ Pergunta: entre as empresas, o problema está no porte ou no setor? Por que impo
 
 [SQL](consultas/09_empresas.sql)
 
-| abertura | grupo | carteira_rs_bi | out_2024_pct | out_2026_pct | alta_pp |
+| abertura | grupo | carteira (R$ bi) | out 2024 (%) | out 2026 (%) | alta (p.p.) |
 |---|---|---|---|---|---|
 | porte | Grande | 2,8 | 0,0 | 0,1 | 0,1 |
 | porte | Médio | 1,6 | 1,5 | 5,8 | 4,3 |
@@ -218,7 +218,7 @@ Pergunta: que erros esta base convida a cometer, e de que tamanho eles são? Por
 
 [SQL](consultas/10_armadilhas.sql)
 
-| mes | inadimplencia_pct | so_parcela_vencida_pct | ativo_problematico_pct | linhas_com_operacoes_menos_um_pct | saldo_delas_pct |
+| mês | inadimplência (%) | só parcela vencida (%) | ativo problemático (%) | linhas com operações = −1 (%) | saldo delas (%) |
 |---|---|---|---|---|---|
 | 2023-10 | 4,24 | 2,0 | 7,68 | 42,5 | 20,0 |
 | 2024-10 | 3,84 | 1,48 | 7,81 | 41,9 | 17,2 |
@@ -233,7 +233,7 @@ Pergunta: a divisão entre calote novo e antigo depende da janela que eu escolhi
 
 [SQL](consultas/11_janela_da_entrada.sql)
 
-| janela | novo_ate_out_2025 | permanencia_ate_out_2025 | novo_ate_out_2026 | permanencia_ate_out_2026 |
+| janela | novo até out 2025 | permanência até out 2025 | novo até out 2026 | permanência até out 2026 |
 |---|---|---|---|---|
 | só o mês anterior | 0,1 | 0,1 | 0,1 | 0,1 |
 | três meses anteriores (a usada) | 0,1 | 0,2 | 0,1 | 0,1 |
@@ -246,14 +246,14 @@ Pergunta: revisando 10% da carteira em dia, que sinal acha a maior parte da alta
 
 [Código](alerta.py)
 
-| inicio | meses | inadimplencia | atraso_curto | piora | teto |
+| início | meses | inadimplência | atraso curto | piora | teto |
 |---|---|---|---|---|---|
 | 2024 | 12 | 24,7 | 26,4 | 13,4 | 34,4 |
 | 2025 | 10 | 23,3 | 35,0 | 9,5 | 57,3 |
 
 Prova final: o sinal é escolhido com o que já se sabia em outubro de 2025 e conferido em outubro de 2026.
 
-| sinal | media_ate_a_escolha_pct | escolhido | resultado_12_meses_depois_pct |
+| sinal | média até a escolha (%) | escolhido | resultado 12 meses depois (%) |
 |---|---|---|---|
 | inadimplência | 24,3 |  | 14,4 |
 | atraso curto | 25,6 | sim | 40,8 |
@@ -261,12 +261,19 @@ Prova final: o sinal é escolhido com o que já se sabia em outubro de 2025 e co
 
 E se a equipe der conta de mais ou de menos carteira? Listas montadas em 2025.
 
-| carteira_revisada_pct | inadimplencia | atraso_curto | piora | atraso_curto_ganha_da_inadimplencia |
+| carteira revisada (%) | inadimplência | atraso curto | piora | atraso curto ganha da inadimplência |
 |---|---|---|---|---|
 | 5 | 8,5 | 15,3 | 4,7 | 10 de 10 |
 | 10 | 23,3 | 35,0 | 9,5 | 9 de 10 |
 | 15 | 45,8 | 48,6 | 14,4 | 4 de 10 |
 | 20 | 61,9 | 60,7 | 18,4 | 3 de 10 |
+
+A vantagem pode ser acaso? Listas de 2025, intervalo de 95% com 1000 sorteios de estados inteiros. Cobre a diferença entre estados, não a mudança de um ano para o outro.
+
+| sinal | a mais que a inadimplência (p.p.) | intervalo de (p.p.) | intervalo até (p.p.) |
+|---|---|---|---|
+| atraso curto | 11,7 | 11,7 | 11,7 |
+| piora em 12 meses | -13,7 | -13,7 | -13,7 |
 
 ## 13 valor da decisão
 
@@ -274,7 +281,7 @@ Pergunta: quanto vale escolher o sinal certo? Para cada R$ 100 bilhões em dia, 
 
 [Código](alerta.py)
 
-| lista | alta_na_lista_rs_mi | perda_rs_mi | perda_evitada_rs_mi | margem_de_equilibrio_pct |
+| lista | alta na lista (R$ mi) | perda (R$ mi) | perda evitada (R$ mi) | margem de equilíbrio (%) |
 |---|---|---|---|---|
 | ao acaso | 240 | 96 | 19 | 1,0 |
 | inadimplência | 595 | 238 | 48 | 2,4 |
@@ -287,7 +294,7 @@ Pergunta: pelo atraso curto de outubro de 2026, que 10% da carteira em dia revis
 
 [Código](alerta.py)
 
-| produto | grupos | em_dia_a_revisar_rs_bi | parte_do_produto_pct | maior_grupo |
+| produto | grupos | em dia a revisar (R$ bi) | parte do produto (%) | maior grupo |
 |---|---|---|---|---|
 | PF cartão | 5 | 0,8 | 51,9 | Mais de 3 a 5 salários mínimos, AP |
 | PF pessoal | 3 | 0,4 | 41,1 | Mais de 1 a 2 salários mínimos, AP |

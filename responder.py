@@ -12,6 +12,7 @@ from decimal import Decimal
 
 import alerta
 import banco
+from titulos import titulo
 
 
 def cabecalho(sql: str) -> str:
@@ -34,7 +35,7 @@ def formatar(valor) -> str:
 
 
 def tabela(colunas: list[str], linhas: list[tuple]) -> str:
-    saida = ["| " + " | ".join(colunas) + " |", "|" + "---|" * len(colunas)]
+    saida = ["| " + " | ".join(titulo(c) for c in colunas) + " |", "|" + "---|" * len(colunas)]
     saida += ["| " + " | ".join(formatar(v) for v in linha) + " |" for linha in linhas]
     return "\n".join(saida)
 
@@ -75,6 +76,9 @@ def gerar(amostra: bool) -> str:
         + de_pandas(alerta.prova_final(avaliacao))
         + "\n\nE se a equipe der conta de mais ou de menos carteira? Listas montadas em 2025.\n\n"
         + de_pandas(alerta.por_fatia(grupos))
+        + f"\n\nA vantagem pode ser acaso? Listas de 2025, intervalo de 95% com {alerta.SORTEIOS} sorteios de estados inteiros. "
+        "Cobre a diferença entre estados, não a mudança de um ano para o outro.\n\n"
+        + de_pandas(alerta.incerteza(grupos))
     )
     partes.append(
         "## 13 valor da decisão\n\nPergunta: quanto vale escolher o sinal certo? Para cada R$ 100 bilhões em dia, com a "
