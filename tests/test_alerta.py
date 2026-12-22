@@ -84,3 +84,17 @@ def test_calote_novo_domina_o_segundo_ano_em_qualquer_janela(completa):
     r = completa.execute((banco.RAIZ / "consultas" / "11_janela_da_entrada.sql").read_text(encoding="utf-8")).df()
     assert (r["novo_ate_out_2026"] > r["permanencia_ate_out_2026"]).all()
     assert (r["novo_ate_out_2025"] < r["permanencia_ate_out_2025"]).all()
+
+
+def test_incerteza_parte_da_mesma_conta_do_resumo(completa):
+    g = alerta.grupos(completa)
+    r = alerta.resumo(alerta.avaliar(g)).set_index("inicio").loc["2025"]
+    i = alerta.incerteza(g, 200).set_index("sinal")
+    curto = i.loc["atraso curto"]
+    assert curto["a_mais_que_a_inadimplencia_pp"] == pytest.approx(r["atraso_curto"] - r["inadimplencia"], abs=0.11)
+    assert 0 < curto["intervalo_de_pp"] < curto["a_mais_que_a_inadimplencia_pp"] < curto["intervalo_ate_pp"]
+
+
+def test_um_estado_so_nao_tem_o_que_sortear(amostra):
+    i = alerta.incerteza(alerta.grupos(amostra), 20)
+    assert (i["intervalo_de_pp"] == i["intervalo_ate_pp"]).all()

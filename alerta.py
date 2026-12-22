@@ -20,6 +20,7 @@ HORIZONTE = 12  # meses até conferir o resultado
 PERDA = 0.40  # premissa: parte do saldo inadimplente que não volta (Basileia, dívida sem garantia)
 EVITADA = 0.20  # premissa: parte da alta encontrada que a revisão consegue evitar
 MINIMO = 50e6  # grupo com menos de R$ 50 milhões em dia fica fora: a taxa oscila demais
+SORTEIOS = 1000  # reamostragem dos estados
 SINAIS = {"inadimplencia": "inadimplência", "atraso_curto": "atraso curto", "piora": "piora em 12 meses"}
 
 
@@ -96,6 +97,37 @@ def por_fatia(g: pd.DataFrame) -> pd.DataFrame:
                 "atraso_curto_ganha_da_inadimplencia": f"{(a['atraso_curto'] > a['inadimplencia']).sum()} de {len(a)}",
             }
         )
+    return pd.DataFrame(linhas)
+
+
+def incerteza(g: pd.DataFrame, sorteios: int = SORTEIOS) -> pd.DataFrame:
+    """Quantos pontos da alta o atraso curto e a piora acham a mais que a inadimplência, com intervalo de 95%.
+
+    Listas de 2025. O sorteio é de estados inteiros, com reposição: os grupos do mesmo estado sofrem
+    os mesmos choques. Os meses ficam fixos, então o intervalo não cobre a mudança de um ano para o outro.
+    """
+    meses = np.sort(g["mes"].unique())[12:-HORIZONTE]
+    por_mes = [g[(g["mes"] == m) & (g["em_dia"] >= MINIMO)] for m in meses if m >= np.datetime64("2025-01-01")]
+    ufs = np.sort(g["uf"].unique())
+    dados = [(np.searchsorted(ufs, d["uf"]), d["em_dia"].to_numpy(), d["alta"].to_numpy(), {s: d[s].to_numpy() for s in SINAIS}) for d in por_mes]
+
+    def medir(vezes: np.ndarray) -> dict[str, float]:
+        """Média, nos meses, da parte da alta achada quando cada estado aparece `vezes`."""
+        partes = {s: [] for s in SINAIS}
+        for uf, em_dia, alta, sinais in dados:
+            i = np.repeat(np.arange(len(uf)), vezes[uf])
+            for s, v in sinais.items():
+                partes[s].append(100 * alta[i][escolher(em_dia[i], v[i])].sum() / alta[i].sum())
+        return {s: float(np.mean(p)) for s, p in partes.items()}
+
+    gerador = np.random.default_rng(1)
+    base = medir(np.ones(len(ufs), dtype=int))
+    sorteadas = pd.DataFrame([medir(np.bincount(gerador.integers(0, len(ufs), len(ufs)), minlength=len(ufs))) for _ in range(sorteios)])
+    linhas = []
+    for s in ("atraso_curto", "piora"):
+        baixo, alto = np.percentile(sorteadas[s] - sorteadas["inadimplencia"], [2.5, 97.5])
+        linhas.append({"sinal": SINAIS[s], "a_mais_que_a_inadimplencia_pp": round(base[s] - base["inadimplencia"], 1),
+                       "intervalo_de_pp": round(baixo, 1), "intervalo_ate_pp": round(alto, 1)})  # fmt: skip
     return pd.DataFrame(linhas)
 
 
