@@ -17,6 +17,8 @@ import pandas as pd
 
 FATIA = 0.10  # parte da carteira em dia que dá para revisar
 HORIZONTE = 12  # meses até conferir o resultado
+PERDA = 0.40  # premissa: parte do saldo inadimplente que não volta (Basileia, dívida sem garantia)
+EVITADA = 0.20  # premissa: parte da alta encontrada que a revisão consegue evitar
 MINIMO = 50e6  # grupo com menos de R$ 50 milhões em dia fica fora: a taxa oscila demais
 SINAIS = {"inadimplencia": "inadimplência", "atraso_curto": "atraso curto", "piora": "piora em 12 meses"}
 
@@ -59,7 +61,7 @@ def escolher(em_dia: np.ndarray, sinal: np.ndarray, fatia: float = FATIA) -> np.
     return escolhidos
 
 
-def avaliar(g: pd.DataFrame) -> pd.DataFrame:
+def avaliar(g: pd.DataFrame, fatia: float = FATIA) -> pd.DataFrame:
     """Parte da alta (%) capturada por sinal em cada mês com doze meses de passado e de futuro."""
     meses = np.sort(g["mes"].unique())
     linhas = []
@@ -67,8 +69,8 @@ def avaliar(g: pd.DataFrame) -> pd.DataFrame:
         d = g[(g["mes"] == mes) & (g["em_dia"] >= MINIMO)]
         em_dia, alta = d["em_dia"].to_numpy(), d["alta"].to_numpy()
         sinais = {nome: d[nome].to_numpy() for nome in SINAIS} | {"teto": alta / em_dia}
-        parte = {nome: 100 * alta[escolher(em_dia, s)].sum() / alta.sum() for nome, s in sinais.items()}
-        linhas.append({"mes": pd.Timestamp(mes), "alta_rs_bi": alta.sum() / 1e9, **parte})
+        parte = {nome: 100 * alta[escolher(em_dia, s, fatia)].sum() / alta.sum() for nome, s in sinais.items()}
+        linhas.append({"mes": pd.Timestamp(mes), "em_dia_rs_bi": em_dia.sum() / 1e9, "alta_rs_bi": alta.sum() / 1e9, **parte})
     return pd.DataFrame(linhas)
 
 
@@ -79,6 +81,45 @@ def resumo(avaliacao: pd.DataFrame) -> pd.DataFrame:
     r = g[[*SINAIS, "teto"]].mean().round(1)
     r.insert(0, "meses", g.size())
     return r.reset_index()
+
+
+def por_fatia(g: pd.DataFrame) -> pd.DataFrame:
+    """A escolha do sinal muda se a equipe der conta de mais ou de menos carteira? Listas de 2025."""
+    linhas = []
+    for fatia in (0.05, 0.10, 0.15, 0.20):
+        a = avaliar(g, fatia)
+        a = a[a["mes"] >= "2025-01-01"]
+        linhas.append(
+            {
+                "carteira_revisada_pct": round(100 * fatia),
+                **a[list(SINAIS)].mean().round(1),
+                "atraso_curto_ganha_da_inadimplencia": f"{(a['atraso_curto'] > a['inadimplencia']).sum()} de {len(a)}",
+            }
+        )
+    return pd.DataFrame(linhas)
+
+
+def valor(avaliacao: pd.DataFrame) -> pd.DataFrame:
+    """Quanto vale a lista para um banco com R$ 100 bilhões em dia e a mesma mistura do país.
+
+    Média das listas de 2025. A margem de equilíbrio não depende de EVITADA: é a perda
+    esperada por real revisado. Cortar crédito que rende mais do que isso destrói valor.
+    """
+    a = avaliacao[avaliacao["mes"] >= "2025-01-01"]
+    linhas = []
+    for coluna, nome in {"acaso": "ao acaso", **SINAIS}.items():
+        parte = 100 * FATIA if coluna == "acaso" else a[coluna]
+        alta = (parte / 100 * a["alta_rs_bi"] / a["em_dia_rs_bi"]).mean() * 100_000  # R$ milhões
+        linhas.append(
+            {
+                "lista": nome,
+                "alta_na_lista_rs_mi": round(alta),
+                "perda_rs_mi": round(PERDA * alta),
+                "perda_evitada_rs_mi": round(EVITADA * PERDA * alta),
+                "margem_de_equilibrio_pct": round(100 * PERDA * alta / (FATIA * 100_000), 1),
+            }
+        )
+    return pd.DataFrame(linhas)
 
 
 def prova_final(avaliacao: pd.DataFrame) -> pd.DataFrame:
