@@ -20,9 +20,15 @@ O saldo inadimplente de cada produto é escrito como um produto de quatro fatore
 **Custo:** a permanência não é só a regra contábil. Renegociar menos, cobrar pior ou
 ter contratos maiores entrando em atraso também aparecem nela.
 
-**O viés tem direção conhecida:** um contrato antigo que fica na carteira continua
-gerando parcelas de 15 a 90 dias. Isso infla a entrada, então o calote novo
-calculado aqui é um limite superior.
+**Um viés conhecido:** um contrato antigo que fica na carteira continua gerando parcelas
+de 15 a 90 dias. Isso infla a entrada, então o calote novo provavelmente está
+superestimado. Não é um limite garantido, porque outros fatores, como a renegociação,
+podem empurrar para o outro lado.
+
+**A janela é uma escolha.** Três meses cobrem o caminho de quem passa de 15 a 90 dias de
+atraso. A consulta [11](../consultas/11_janela_da_entrada.sql) refaz a conta com quatro
+janelas. O resultado de 2026 resiste a todas. O de 2025 varia de zero a R$ 34 bilhões de
+calote novo, e o texto diz isso.
 
 ## 2. Decomposição LMDI, e não "um fator de cada vez"
 
@@ -78,6 +84,18 @@ dia porque não adianta revisar a concessão de um contrato que já está perdid
 Grupos com menos de R$ 50 milhões em dia ficam de fora, porque a taxa deles oscila
 demais.
 
+Com 5%, 15% ou 20%, o atraso curto continua ganhando da inadimplência nas listas de 2025.
+Com 5%, a piora em 12 meses acha um pouco mais: 11,4% contra 10,9%.
+
+O valor em reais usa duas premissas, no topo de [alerta.py](../alerta.py):
+
+- **40% do saldo inadimplente não volta.** É o valor que
+  [Basileia](https://www.bis.org/committees/bcbs/basel-framework/standard/cre/32/inforce/2023-01-01/published/2020-03-27)
+  usa para dívida de empresa sem garantia. Crédito com garantia perde menos, e cartão
+  pode perder mais.
+- **A revisão evita 20% da alta que encontra.** Não há dado público para isso. A margem de
+  equilíbrio, que sustenta a recomendação, não depende dela.
+
 ## 8. Texto no bruto, conversão estrita no pouso
 
 O parquet guarda os valores como vieram, com vírgula. A conversão acontece numa camada
@@ -98,8 +116,8 @@ comparação anual, a média de três meses e a regra de alerta.
 
 ## O que ficou de fora
 
-- **Perda esperada em reais:** pede garantia e recuperação por contrato, que são dados
-  internos dos bancos.
-- **Taxa de juros:** o SCR.data não traz. Sem ela, não dá para dizer se o preço cobre o
-  risco.
+- **Perda esperada por contrato:** pede garantia e recuperação de cada operação, que são
+  dados internos dos bancos. Aqui há só uma conta por carteira, com premissa declarada.
+- **Taxa de juros:** o SCR.data não traz. Sem ela, dá para dizer a margem
+  mínima que cobre a perda, mas não se cada produto a tem.
 - **Previsão da taxa do país:** a pergunta aqui é onde olhar, não qual será o número.

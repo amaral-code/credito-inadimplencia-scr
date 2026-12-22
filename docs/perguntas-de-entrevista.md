@@ -24,6 +24,11 @@ Revisando 10% da carteira, ela acha cerca de 23% da alta do ano seguinte. É pou
 que o dobro do acaso e menos da metade do máximo possível. Serve para ordenar o
 trabalho, não para decidir sozinha.
 
+**Quanto dinheiro essa lista vale?**
+Para cada R$ 100 bilhões em dia, ela contém R$ 144 milhões de perda esperada, supondo que
+40% não volta. Isso é 1,4% do que se revisa. Por isso recomendo revisar caso a caso: cortar
+tudo destruiria crédito bom que rende mais do que isso.
+
 ## Dados
 
 **Como você sabe que o número está certo?**
@@ -47,6 +52,11 @@ Coluna nova ou fora de ordem, a leitura por nome absorve. Valor que não é núm
 carga. Submodalidade renomeada faz um produto sumir, e a checagem `q06` para.
 
 ## Método
+
+**E se você tivesse escolhido outra janela para medir o calote novo?**
+O segundo ano não muda: o novo ganha do antigo nas quatro janelas que testei. O primeiro
+muda bastante, de zero a R$ 34 bilhões, e eu digo isso no texto. Ver a
+[consulta 11](../consultas/11_janela_da_entrada.sql).
 
 **O que é LMDI?**
 Uma decomposição que usa a média logarítmica para repartir a variação entre fatores

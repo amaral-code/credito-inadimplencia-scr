@@ -16,6 +16,20 @@ A inadimplência foi de 3,10% em outubro de 2024 para 4,17% em 2025 e 5,10% em 2
 **Implicação:** em 2025, quem apertou o crédito por causa da taxa reagiu em boa parte a uma
 mudança de contabilidade. Em 2026, a mesma taxa já traz calote novo.
 
+### O quanto isso depende da minha escolha
+
+A entrada em atraso é medida nos três meses anteriores. Com outras janelas:
+
+| Janela | Novo, 2024 a 2025 | Antigo, 2024 a 2025 | Novo, 2025 a 2026 | Antigo, 2025 a 2026 |
+|---|---|---|---|---|
+| Só o mês anterior | R$ 34 bi | R$ 35 bi | R$ 59 bi | R$ 12 bi |
+| **Três meses (usada)** | R$ 26 bi | R$ 44 bi | R$ 47 bi | R$ 24 bi |
+| Seis meses | R$ 11 bi | R$ 58 bi | R$ 51 bi | R$ 20 bi |
+| De três a seis meses antes | R$ 0 bi | R$ 69 bi | R$ 53 bi | R$ 18 bi |
+
+O calote novo domina o segundo ano em todas. No primeiro, o antigo é maior em todas, mas
+por uma diferença que vai de R$ 1 bilhão a R$ 69 bilhões: o sentido é claro, o tamanho não.
+
 ### Conferência com o Banco Central
 
 O [Relatório de Política Monetária de setembro de 2025](https://www.bcb.gov.br/content/ri/relatorioinflacao/202509/rpm202509b6p.pdf)
@@ -74,10 +88,30 @@ estável: 23,6% e 22,8%.
 para medir o estoque. Pela lista de outubro de 2026, a revisão começa por cartão,
 crédito pessoal e outros créditos da pessoa física, e por 10% da carteira rural.
 
+### Quanto isso vale
+
+Para cada R$ 100 bilhões em dia, com a mistura de produtos do país, revisando R$ 10 bilhões
+(média das listas de 2025):
+
+| Lista | Alta encontrada | Perda esperada (40%) | Margem de equilíbrio |
+|---|---|---|---|
+| Ao acaso | R$ 157 mi | R$ 63 mi | 0,6% |
+| Inadimplência | R$ 284 mi | R$ 114 mi | 1,1% |
+| **Atraso curto** | **R$ 360 mi** | **R$ 144 mi** | **1,4%** |
+| Piora em 12 meses | R$ 326 mi | R$ 130 mi | 1,3% |
+
+**Implicação:** a lista serve para decidir quem revisar, não para cortar tudo. Um corte
+geral só compensa onde a margem do crédito em doze meses fica abaixo de 1,4%. Se a revisão
+evitar 20% da alta, a lista certa poupa R$ 29 milhões, contra R$ 23 milhões da lista pela
+inadimplência. A diferença existe, mas é pequena perto de uma carteira de R$ 100 bilhões.
+
 ## O que este estudo não diz
 
-- **O calote novo é um limite superior.** Contratos antigos que ficam na carteira também
-  geram parcelas de 15 a 90 dias.
+- **O calote novo provavelmente está superestimado.** Contratos antigos que ficam na
+  carteira também geram parcelas de 15 a 90 dias.
+- **A perda em reais usa premissa.** Os 40% são uma referência de Basileia, não medida
+  nestes dados. A alta também já vem descontada do que foi baixado ou pago no caminho,
+  então a perda real pode ser maior.
 - **Permanência não é só regra contábil.** Cobrança mais lenta e contratos maiores em
   atraso também aumentam esse efeito. No rural isso pesa, porque uma parcela anual
   vencida leva o contrato inteiro.
