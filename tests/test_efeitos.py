@@ -1,5 +1,7 @@
 """A decomposição conferida em casos em que a resposta é conhecida antes da conta."""
 
+import math
+
 import pandas as pd
 import pytest
 from conftest import linha
@@ -48,3 +50,16 @@ def test_efeitos_somam_a_variacao_na_amostra(amostra):
     e = efeitos(amostra)
     partes = e[["volume", "mistura", "calote_novo", "permanencia", "sem_separacao"]].sum(axis=1)
     assert partes.tolist() == pytest.approx(e["variacao"].tolist(), abs=0.01)
+
+
+def test_janela_muda_a_entrada_e_nao_a_soma(montar):
+    """O atraso dobra só no último mês antes do fim: a janela de um mês vê tudo, a de três vê parte."""
+    linhas = [linha(m, "PF pessoal", 1000, 50 if m < pd.Timestamp(ATE) else 100,
+                    40 if m == pd.Timestamp("2025-09-30") else 20) for m in MESES]  # fmt: skip
+    con = montar(linhas)
+    sql = "select calote_novo, permanencia from efeitos(date '2024-10-31', date '2025-10-31', inicio := ?)"
+    um, tres = (con.execute(sql.replace("?", dias)).fetchone() for dias in ("40", "100"))
+    assert um == pytest.approx((50, 0), abs=1e-9)
+    # média de (20, 20, 40) é 4/3 da anterior, e o efeito do ano inteiro continua 50
+    assert tres[0] == pytest.approx(50 * math.log(4 / 3) / math.log(2))
+    assert sum(tres) == pytest.approx(50)
